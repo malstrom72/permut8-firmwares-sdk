@@ -47,3 +47,17 @@ jobs:
           else
             echo "This branch predates the Permut8 host harness; checksum suite skipped."
           fi
+
+      - name: Firmware timing command
+        run: |
+          bash tools/benchPermut8Firmware.sh examples/Firmwares/ringmod_code.gazl --set Operand2High=0x40
+          ! bash tools/benchPermut8Firmware.sh examples/Firmwares/ringmod_code.gazl --set Operand2High=300
+
+      - name: Firmware timing command (cmd)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          cd examples\Firmwares
+          call ..\..\tools\benchPermut8Firmware.cmd ringmod_code.gazl --set Operand2High=0x40 --set ClockFreq="22.05 kHz" || exit /b 1
+          call ..\..\tools\benchPermut8Firmware.cmd ringmod_code.gazl --set Operand2High=300 && exit /b 1
+          exit /b 0

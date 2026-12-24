@@ -1,7 +1,11 @@
 /* Permut8 firmware host harness generator for the NuXJS REPL.
 
    Usage:
-     NuXJS tools/permut8Host.nuxjs.js <firmware.gazl> <out.gazl>
+     NuXJS tools/permut8Host.nuxjs.js <firmware.gazl> <out.gazl> [--set <knob>=<value>]... [--baseline]
+
+   --set changes a knob from the fixed default, for example --set Operator1=MUL --set Operand1High=0x40.
+   --baseline replaces the firmware with an empty one of the same kind, to time the host alone.
+   --out <out.gazl> can be used instead of the second argument.
 
    Wraps an UNMODIFIED firmware .gazl into a runnable, self-checking program by concatenating pure
    GAZL around it - no firmware edits, no engine-side firmware logic:
@@ -183,7 +187,56 @@ function detect(firmware) {
 	};
 }
 
-function driver(has, budget) {
+// What the host sees when --set is not used. The committed checksums depend on these values.
+var KNOBS = [
+	{ name: 'ClockFreq', value: 44100 },
+	{ name: null, value: 0 },								// switches: sync, reverse and write protect are always off
+	{ name: 'Operator1', value: 1, names: ['NOP', 'AND', 'MUL', 'OSC', 'RND'] },
+	{ name: 'Operand1High', value: 64 },
+	{ name: 'Operand1Low', value: 32 },
+	{ name: 'Operator2', value: 1, names: ['NOP', 'OR', 'XOR', 'MSK', 'SUB'] },
+	{ name: 'Operand2High', value: 64 },
+	{ name: 'Operand2Low', value: 32 }
+];
+
+function setKnob(params, text) {							// `text` is <knob>=<value>, spelled as in .p8bank files
+	var eq = text.indexOf('=');
+	var name = text.substring(0, eq);
+	var value = text.substring(eq + 1);
+	var i;
+	for (i = 0; i < KNOBS.length; ++i) {
+		if (eq > 0 && KNOBS[i].name === name) {
+			var kHz = /^([0-9]+(?:\.[0-9]+)?) ?kHz$/.exec(value);
+			var number = /^(?:0[xX][0-9a-fA-F]+|[0-9]+)$/.test(value) ? Number(value) : -1;
+			var max = 255;
+			if (name === 'ClockFreq') {
+				max = 352800;
+				if (kHz) { number = Math.round(Number(kHz[1]) * 1000); }
+			} else if (KNOBS[i].names) {
+				max = 4;
+				for (var j = 0; j < KNOBS[i].names.length; ++j) {
+					if (KNOBS[i].names[j] === value) { number = j; }
+				}
+			}
+			if (number < 0 || number > max) { throw new Error('permut8Host: bad value in --set ' + text); }
+			params[i] = number;
+			return;
+		}
+	}
+	throw new Error('permut8Host: --set takes ClockFreq, Operator1, Operand1High, Operand1Low, Operator2, Operand2High'
+			+ ' or Operand2Low, as <knob>=<value>, not ' + text);
+}
+
+function baselineFirmware(has) {							// does nothing, but costs the host the same work per sample
+	return (has.clock ? ' \t\t\t\t\tGLOB *1\n clock:\t\t\t\tDATi #0\n' : '')
+			+ (has.process
+				? ' signal:\t\t\tGLOB *2\n process:\t\t\tFUNC\n \t\t\t\t\t\t\t\tPARA *1\n'
+						+ ' \t\t\t\t\t.l0:\t\tCALL ^yield %0 *1\n \t\t\t\t\t\t\t\tGOTO @.l0\n \t\t\t\t\t\t\t\tRETU\n'
+				: ' positions:\t\t\tGLOB *2\n operate1:\t\t\tFUNC\n \t\t\t\t\t$r:\t\t\tOUTi\n'
+						+ ' \t\t\t\t\t\t\t\tMOVi $r #0\n \t\t\t\t\t\t\t\tRETU\n');
+}
+
+function driver(has, budget, params) {
 	var L = [];
 	var i;
 	function emit(s) { L.push(' \t\t\t\t\t\t\t\t' + s); }
@@ -198,7 +251,6 @@ function driver(has, budget) {
 	emit('POKE &hostChecksum #0');							// (the delay line intentionally carries over: same work per pass)
 	if (has.clock) { emit('POKE &clock #0'); }
 	if (has.params) {
-		var params = [44100, 0, 1, 64, 32, 1, 64, 32];		// clockFreq, switches, op1, hi1, lo1, op2, hi2, lo2
 		for (i = 0; i < params.length; ++i) {
 			emit('POKE &params' + (i === 0 ? '' : ':' + i) + ' #' + params[i]);
 		}
@@ -258,12 +310,31 @@ function driver(has, budget) {
 }
 
 function main() {
-	if (arguments.length < 3) {
-		print('usage: NuXJS tools/permut8Host.nuxjs.js <firmware.gazl> <out.gazl>');
+	var paths = [];
+	var outPath;
+	var baseline = false;
+	var params = [];
+	var i;
+	for (i = 0; i < KNOBS.length; ++i) { params.push(KNOBS[i].value); }
+	for (i = 1; i < arguments.length; ++i) {
+		if (arguments[i] === '--baseline') {
+			baseline = true;
+		} else if (arguments[i] === '--out' && i + 1 < arguments.length) {
+			outPath = arguments[++i];
+		} else if (arguments[i] === '--set' && i + 1 < arguments.length) {
+			setKnob(params, arguments[++i]);
+		} else if (arguments[i].substring(0, 2) === '--') {
+			throw new Error('permut8Host: unknown or incomplete option ' + arguments[i]);
+		} else {
+			paths.push(arguments[i]);
+		}
+	}
+	if (outPath === undefined && paths.length === 2) { outPath = paths.pop(); }
+	if (outPath === undefined || paths.length !== 1) {
+		print('usage: NuXJS tools/permut8Host.nuxjs.js <firmware.gazl> <out.gazl> [--set <knob>=<value>]... [--baseline]');
 		throw new Error('invalid arguments');
 	}
-	var inPath = arguments[1];
-	var outPath = arguments[2];
+	var inPath = paths[0];
 	var firmware = read(inPath);
 	var has = detect(firmware);
 	if (!has.process && !has.operate1 && !has.operate2) {
@@ -272,6 +343,10 @@ function main() {
 	if (has.process && !has.signal) {
 		throw new Error('permut8Host: full patch without a `signal` global - not the standard API, unsupported: ' + inPath);
 	}
+	if (baseline) {
+		firmware = baselineFirmware(has);
+		has = detect(firmware);
+	}
 	var budget = 100000;
 	var out = [
 		'; Generated by tools/permut8Host.nuxjs.js from ' + inPath + ' - host prelude + verbatim firmware + driver.',
@@ -279,7 +354,7 @@ function main() {
 		HOST_CORE,
 		has.process ? fullYield(has) : MOD_YIELD,
 		firmware,
-		driver(has, budget)
+		driver(has, budget, params)
 	].join('\n') + '\n';
 	write(outPath, out);
 	print('permut8Host: ' + (has.process ? 'full' : 'mod') + ' patch, budget=' + budget

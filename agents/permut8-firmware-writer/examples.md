@@ -13,6 +13,10 @@ Use examples as implementation references, not as generic templates.
   per-switch labels and multi-tap delay behavior.
 - Start from [beatrick_code.impala](../../examples/Firmwares/beatrick_code.impala) for
   plain descriptive panel text and step-oriented behavior.
+- Start from [trancelvania_code.impala](../../examples/Firmwares/trancelvania_code.impala) for
+  gates, trance gates and other step-based volume effects. It has step patterns on the switches,
+  attack and release, and several modes. Its `clockFreqLimit` halves short sync settings; leave it
+  out in new firmwares if you can.
 - For modulated delays such as chorus, flanger, vibrato, and pitch effects, write the input
   to memory each sample and read it back from an LFO-modulated fractional delay. Use the
   fractional-delay note in the Firmware API `read()` section. Interpolate both the LFO/table
@@ -22,7 +26,9 @@ Use examples as implementation references, not as generic templates.
   step phase from `clock` and use `hostPosition` only for cross-cycle evolution. Avoid adding
   a redundant global step-rate control; the user already sets the memory-cycle rate with sync
   mode and `CLOCK FREQ`. Use operator modes or operands for subdivisions only when the
-  firmware needs musically distinct patterns inside the selected cycle.
+  firmware needs musically distinct patterns inside the selected cycle. Leave out
+  `clockFreqLimit`, or short sync settings run at half speed. Decide what happens when sync is on
+  and the host is stopped (`hostPosition` is `-1`), and tell the user.
 
   ```impala
   // 16 steps across one memory cycle. Use >>> 13 for 8 steps.

@@ -25,7 +25,7 @@ The examples in `examples/Firmwares/` are the source of truth for working firmwa
 
 Permut8 supports two practical firmware shapes:
 
-- **Full patches** replace the virtual DSP and process 12-bit stereo audio samples directly. Full patches define `global array signal[2]` and implement `process()`.
+- **Full patches** replace the virtual DSP and process 12-bit stereo audio samples directly. Full patches define `global int array signal[2]` and implement `process()`.
 - **Mod patches** replace one or more built-in operators. They process stereo delay-line read positions instead of audio samples. Mod patches define `global array positions[2]` and implement `operate1()`, `operate2()`, or both.
 
 Full patches and mod patches can share helper code, panel text, parameters, LEDs, and initialization/update callbacks, but their audio entry points and required globals are different.
@@ -118,6 +118,10 @@ extern native write(int offset, int frameCount, int pointer values)
 Copy it next to your firmware source and `import "permut8natives.impala"` instead of
 declaring the natives yourself — do not do both for the same name, as the top-level namespace
 is flat and that is a duplicate declaration.
+
+With the prototypes, `read()` and `write()` only take `int` arrays. Declare the arrays you pass to them
+with their type, as `global int array signal[2]` and `int array buf[4]`. An untyped `array` stops the
+compile with error `E202`, "expected int elements, got untyped elements".
 
 ### `abort()`
 
@@ -270,8 +274,14 @@ A session-unique number for the plug-in instance. It is valid after initializati
 Limits the maximum clock frequency used by the firmware. Permut8 can normally run as fast as 352.8 kHz, but GAZL code is more CPU-intensive than native DSP code. Permut8 reads this global once after calling `init()`. A value of `0` or an omitted declaration means no firmware-specific limit.
 
 ```impala
-readonly int clockFreqLimit = 132300
+readonly int clockFreqLimit = 176400
 ```
+
+Values from 1000 to 352800 are used as they are. Anything else is moved to the nearest end of that range.
+
+With sync off, the clock stops rising at the limit, and the panel shows the limit next to the clock
+frequency. **With sync on, a limit can make the firmware run at half speed or slower.** See
+[Clock Limits And Sync](#clock-limits-and-sync) before you set one in a firmware that follows the tempo.
 
 ### `global array config[...]`
 
@@ -324,6 +334,44 @@ Use `global clock` for phase within the current memory cycle: it always covers t
 when a pattern must evolve across cycles. `hostPosition` is `0` when sync is off and `-1`
 when the transport is not playing, so synced timeline logic should handle both cases.
 
+### Clock Limits And Sync
+
+With sync on, the tempo and the selected memory-cycle length decide the clock frequency. A cycle is
+always 65536 samples, so:
+
+```text
+clock frequency = 65536 * BPM / 240 / memory-cycle length in whole notes
+```
+
+`1/8` at 120 BPM needs 65536 * 120 / 240 / (1/8) = 262144 Hz.
+
+If that is above the limit, Permut8 halves the clock frequency until it is not. The limit is
+`clockFreqLimit`, or 352800 Hz if the firmware sets none. The firmware then stays in time with the
+song, but every cycle takes twice as long, or four times as long after two halvings.
+
+This happens above these tempos:
+
+| Memory cycle | No limit | 176400 | 132300 | 88200 |
+|---|---|---|---|---|
+| `1/8` triplet (`1/12`) | 107.7 BPM | 53.8 BPM | 40.4 BPM | 26.9 BPM |
+| `1/8` | 161.5 BPM | 80.7 BPM | 60.6 BPM | 40.4 BPM |
+| `1/4` triplet (`1/6`) | 215.3 BPM | 107.7 BPM | 80.7 BPM | 53.8 BPM |
+| `1/8` dotted (`3/16`) | 242.2 BPM | 121.1 BPM | 90.8 BPM | 60.6 BPM |
+| `1/4` | 323.0 BPM | 161.5 BPM | 121.1 BPM | 80.7 BPM |
+
+This is intended behavior, but nothing shows it. The panel still says `1/8`. The firmware gets the
+halved value in `params[CLOCK_FREQ_PARAM_INDEX]`, and `clock` and `hostPosition` follow it, just as if the
+user had picked a longer cycle.
+
+Leave out `clockFreqLimit` in a firmware that follows the tempo, unless it is too heavy without one. If
+you need a limit, tell the user which sync settings it slows down.
+
+### Stopped Host
+
+`hostPosition` is `-1` when sync is on and the host is not playing. Decide what the firmware should do
+then, and mention it in the about text if it is not obvious. `bitbox_code.impala` stops stepping. For a gate,
+letting the sound through is a sensible choice, since the user can then hear the input.
+
 Firmware does not receive a separate host time-signature value. Write sync logic in terms of
 memory-cycle note lengths and PPQ pulses, and verify any bar-specific behavior in a real host.
 
@@ -332,8 +380,11 @@ memory-cycle note lengths and PPQ pulses, and verify any bar-specific behavior i
 Full patches must declare:
 
 ```impala
-global array signal[2]
+global int array signal[2]
 ```
+
+The older form without `int` also works, but not when `signal` is passed to an imported `read()` or
+`write()` prototype.
 
 `signal[0]` and `signal[1]` contain the left and right 12-bit input samples, from `-2047` to `2047`. Replace them with the output samples before returning from `process()` or before yielding to the host.
 
@@ -492,13 +543,70 @@ Use `updateMask` to suppress `update()` calls for parameters the firmware ignore
 
 Avoid computing transcendental functions (sine, cosine, exponent) at audio rate. Precompute them into `readonly` or `global` arrays during `init()` and index into the table in `process()`. `ringmod_code.impala` demonstrates this with a 4096-entry cosine table with linear interpolation between entries.
 
+### Read several frames at once
+
+One `read()` of several frames costs much less than several reads of one frame. In a test in Permut8,
+eight reads of one frame took about five times as long as one read of eight frames. When you need
+neighboring frames, for example for interpolation, get them in one call.
+
+### Measure an optimization
+
+Measure before and after a change, and keep only changes that help. Compile the old and the new version to
+separate `.gazl` files, then compare them:
+
+```sh
+bash references/permut8-firmwares-sdk/tools/benchPermut8Firmware.sh old.gazl --set Operator1=MUL
+bash references/permut8-firmwares-sdk/tools/benchPermut8Firmware.sh new.gazl --set Operator1=MUL
+```
+
+On Windows, use `tools\benchPermut8Firmware.cmd`. It prints the time for 100000 samples in the SDK's test
+host, without the time the host itself takes:
+
+```text
+Firmware: 7.48 ms per 100000 samples (test host alone: 4.09 ms)
+```
+
+- Run each version two or three times. Differences of a few percent are noise.
+- Test each operator mode with `--set`. A mode you did not run may be the slow one. The knobs are
+  `ClockFreq`, `Operator1`, `Operand1High`, `Operand1Low`, `Operator2`, `Operand2High` and `Operand2Low`.
+- Sync is always off in the test host.
+- When the sound should not change, check that `tools/runPermut8Firmware.sh` prints the same checksum for
+  both versions. It uses one fixed set of knobs.
+- You get one number for the whole firmware. To find the slow part, leave out parts of the code and
+  measure again.
+
+Only compare numbers from the same computer. They do not tell you the CPU load in Permut8, where the same
+code can be faster or slower than in the test host. If you replace one kind of operation with another, such
+as float math with tables, confirm the gain in Permut8 as well.
+
+### Measure the real load
+
+To see what a firmware costs in Permut8, time two renders of different lengths with
+[RenderPermut8](Rendering%20Firmwares.md) and the highest clock frequency:
+
+```sh
+time references/permut8-firmwares-sdk/tools/bin/RenderPermut8 \
+  --seconds 20 --set ClockFreq="352.8 kHz" <path-to-compiled.gazl> out.wav
+time references/permut8-firmwares-sdk/tools/bin/RenderPermut8 \
+  --seconds 220 --set ClockFreq="352.8 kHz" <path-to-compiled.gazl> out.wav
+```
+
+Subtract the first `user` time from the second. The rest is the time for 200 seconds of sound, so
+4 seconds means 2 % of one processor core, including Permut8's own work. Render
+`examples/banks/Empty.p8bank` the same way to see how much of that is Permut8 itself. On Windows, use
+`Measure-Command` in PowerShell instead of `time`.
+
+The firmware's part of the load follows the clock frequency: it is about eight times as high at 352.8 kHz
+as at 44.1 kHz. If the firmware sets `clockFreqLimit`, the render uses that limit.
+
 ## Practical Authoring Rules
 
 - Prefer Impala for new firmware. Raw GAZL is possible but harder to maintain.
 - Declare only host globals that are actually used.
 - Keep audio-rate work bounded. Avoid loops whose iteration count depends on user input unless the maximum is small and obvious.
 - Precompute parameter-derived tables in `update()` rather than in `process()`.
-- Use `clockFreqLimit` for CPU-heavy firmware.
+- Use `clockFreqLimit` only for CPU-heavy firmware, and [measure](#measure-the-real-load) first. It can
+  halve the speed of synced firmwares, see [Clock Limits And Sync](#clock-limits-and-sync).
 - Use `displayLEDs` to give useful feedback for sequencers, meters, selected steps, or active operands.
 - Keep `panelTextRows` stable after `init()`.
 - Treat `.p8bank` loading as release behavior and console loading as development/debug behavior.
@@ -538,9 +646,7 @@ const int PARAM_COUNT
 
 global array params[PARAM_COUNT]
 global array displayLEDs[4]
-global array signal[2]
-
-readonly int clockFreqLimit = 132300
+global int array signal[2]
 
 function update()
 {
@@ -598,6 +704,7 @@ function update()
 }
 
 function operate1()
+returns int handled
 locals int offset
 {
 	offset = ((int) global params[OPERAND_1_HIGH_PARAM_INDEX] << 8)
@@ -606,6 +713,6 @@ locals int offset
 
 	global positions[0] = (int) global positions[0] + offset;
 	global positions[1] = (int) global positions[1] + offset;
-	return 1;
+	handled = 1;
 }
 ```

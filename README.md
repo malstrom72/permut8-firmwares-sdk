@@ -72,6 +72,8 @@ Additional tools are needed only for maintaining or rebuilding the SDK itself:
     - `bin/RenderPermut8`, `bin/RenderPermut8.exe`: play a firmware or bank through the installed
       Permut8 and write a WAV file. Needs a registered Permut8 on macOS or Windows. See
       [Rendering Firmwares](docs/Rendering%20Firmwares.md).
+    - `benchPermut8Firmware.{sh,cmd}`: time a compiled firmware, to compare two versions of its code.
+      See [Measure an optimization](docs/Permut8%20Firmware%20API.md#measure-an-optimization).
     - `checkPermut8Firmwares.{sh,cmd}` and `permut8FirmwareChecksums.txt`: check every example
       firmware against its committed checksum, so a refactor or toolchain bump that changes
       behavior is caught immediately.
