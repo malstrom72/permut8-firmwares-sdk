@@ -57,6 +57,8 @@ Use these repository files as the grounding map for Permut8 firmware work.
 - [tools/createP8Bank.nuxjs.js](../../tools/createP8Bank.nuxjs.js): bank writer.
 - [tools/gazlCompactor.nuxjs.js](../../tools/gazlCompactor.nuxjs.js): optional release-size GAZL
   text compactor.
+- `tools/bin/RenderPermut8` (`RenderPermut8.exe` on Windows): plays a `.gazl` or `.p8bank` through the
+  installed Permut8 and writes a WAV file. `--help` lists the options and knob names.
 - [impala/permut8natives.impala](../../impala/permut8natives.impala): the Permut8 host natives
   as Impala prototypes. Copy it next to a firmware source and `import "permut8natives.impala"`
   to have the compiler check native call sites. Replaces the retired `gazl-validate` pass and

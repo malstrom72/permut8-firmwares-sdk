@@ -58,4 +58,6 @@ When adapting an example:
 - Keep source and compiled code consistently named. When a firmware also has logo or about
   assets, keep those names aligned with the source prefix.
 - Recompile Impala and regenerate the bank after changes.
+- When `RenderPermut8` works, render the original example and your version with the same input and
+  knobs to see what the change did.
 - Validate the about text and sticker assets when touched.

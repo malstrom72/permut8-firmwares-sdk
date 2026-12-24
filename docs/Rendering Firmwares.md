@@ -108,9 +108,18 @@ Permut8 switches off a firmware that crashes, calls `abort()`, or gets stuck in 
 without a message, and its built-in operators play the rest of the render. **The exit code is still
 0.** If the sound suddenly turns into plain Permut8, suspect a crash.
 
-To check, render `examples/banks/Empty.p8bank` with the same input and the same knobs. If the two
-files are the same from some point on, the firmware was probably switched off there. If they are the
-same from the start, it may only be that the knobs are neutral, so set the operands first.
+To check, make a second render without the firmware and compare the two files:
+
+- For a `.gazl`, render `examples/banks/Empty.p8bank` with the same input and the same knobs.
+- For a bank, remove the whole `Firmware` block from a copy of the `.p8bank`, which is plain text, and
+  render the same program from the copy.
+
+If the files are the same from some point on, the firmware was probably switched off there. If they
+are the same from the start, it may only be that the knobs are neutral, so set the operands first.
+
+Sound that is left in the delay memory can keep the files different for several seconds after a crash,
+and feedback can do so for the whole render. Add `--set FeedbackAmount=0` to both renders, and use an
+input that keeps playing for 10 seconds or more.
 
 `DEBUG` is off and `trace()` output is not shown, for a `.gazl` too. To see traces, load the firmware
 from the [Permut8 console](Compiling%20and%20Loading%20Firmwares.md).

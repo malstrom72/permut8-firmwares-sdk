@@ -32,6 +32,11 @@ and wet/dry mix. Prefer designed presets for release banks; bounded semi-random 
 useful for smoke testing and exploratory demo banks when they stay inside sensible control
 ranges.
 
+When `RenderPermut8` works, render each program you wrote from the finished bank, with
+`--program A0` and so on. Look for programs that are silent, far louder than the others or over full
+scale, or that sound the same as another program. The command also prints the program's name, which
+shows that the edited `Programs` block was read correctly.
+
 For release-sized banks, pass `--compact true` to `tools/createP8Bank.nuxjs.js`. The compactor
 strips comments and redundant whitespace while preserving `DATs` string payloads; it is not a
 semantic optimizer. Use `tools/gazlCompactor.nuxjs.js` directly only when you need a separate
@@ -51,6 +56,9 @@ Console loading is useful because:
 - with `Compile Loop OS X.command` or `Compile Loop Windows.bat` running, saving `.impala`
   regenerates `.gazl`, and the console patch tool reloads the active firmware when that
   `.gazl` changes.
+
+A render with `RenderPermut8` does not replace the console for tracing: `DEBUG` is off there and
+`trace()` output is not shown.
 
 Console loading is not the normal delivery format. For finished firmware output, package a
 `.p8bank`.

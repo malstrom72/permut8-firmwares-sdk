@@ -36,18 +36,23 @@ watched `.gazl` changes, so the compile loop provides practical hot reload while
 ## Checking The Sound
 
 Run `references/permut8-firmwares-sdk/tools/bin/RenderPermut8 --check` once per session
-(`RenderPermut8.exe` on Windows). If it exits with 0, render the firmware through the installed Permut8 before returning it. If the tool or a
-registered Permut8 is not available, say that the sound was not checked, and do not try to work
-around it. Never ask the user for their registration details.
+(`RenderPermut8.exe` on Windows). If it exits with 0, render the firmware through the installed
+Permut8 before returning it. If the tool or a registered Permut8 is not available, say that the
+sound was not checked, and do not try to work around it. Never ask the user for their registration
+details.
 
 - Set the operands with `--set`, or render the bank's programs. With neutral knobs many firmwares
   sound like plain Permut8.
 - Compare each printed knob value with the one you meant.
-- Exit code 0 does not rule out a crash. Compare with a render of `examples/banks/Empty.p8bank` made
-  with the same input and knobs.
+- Read the peak and RMS levels on the last line. They show silence and overload, not whether it
+  sounds good. Give the user the WAV file to listen to.
+- Exit code 0 does not rule out a crash. Compare with a render without the firmware, as described in
+  [If The Firmware Crashes](../../docs/Rendering%20Firmwares.md#if-the-firmware-crashes).
+- For a firmware that uses sync or `hostPosition`, render with `--set SyncMode=Standard`, a note value
+  for `ClockFreq` and more than one `--tempo`. The song always plays during a render, so a stopped
+  host is not covered.
+- For a firmware that reads `config`, pass the text with `--config`.
 - Report a render as "rendered through Permut8", with the version it printed. The panel, sticker,
   about text and saved projects still need a load test.
-- Peak and RMS levels show silence and overload, not whether it sounds good. Give the user the WAV
-  file to listen to.
 
 See [Rendering Firmwares](../../docs/Rendering%20Firmwares.md) for the options and limits.

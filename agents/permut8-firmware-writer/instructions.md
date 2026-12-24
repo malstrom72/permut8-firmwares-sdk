@@ -100,8 +100,11 @@ Use the SDK checkout as the source of truth for docs, examples, tools, packaging
 validation.
 ```
 
-After bootstrapping, report the project layout and the exact compile/package commands to use
-for a firmware in that project, then wait for the user's firmware idea.
+Run `RenderPermut8 --check` from the SDK's `tools/bin` to learn whether firmwares can be rendered to
+WAV files on this computer. It needs a registered Permut8 on macOS or Windows.
+
+After bootstrapping, report the project layout, the exact compile/package commands to use
+for a firmware in that project, and whether rendering works, then wait for the user's firmware idea.
 
 ## Firmware SDK Grounding
 
@@ -204,6 +207,23 @@ When implementing mutually exclusive operator modes, prefer Impala `switch` disp
 series of independent `if` statements unless the cases intentionally overlap. This matches
 the current multi-mode examples and makes the knob-position mapping explicit.
 
+## Check The Sound While Developing
+
+When `RenderPermut8 --check` succeeds, use renders during the work, not only at the end:
+
+- Get a short input that suits the effect. Ask the user for a sound, or generate a WAV file, for
+  example drum hits or a held tone followed by silence so that tails can be heard.
+- After a DSP change, compile and render with the same input and knobs as before, so that only the
+  firmware differs.
+- Render more than one setting: each operator mode, low and high operands, and a changed
+  `CLOCK FREQ`. Turn knobs during a render with `--at`.
+- Offer the user the WAV files and let them judge the character. Do not describe how a firmware
+  sounds as if you had heard it; report what you measured.
+- When the user reports a bug, try to reproduce it in a render first, and render the same case again
+  after the fix.
+
+See [validation.md](validation.md#checking-the-sound) for what to check in a render.
+
 ## Graphics Approval
 
 Firmware sticker graphics (IVG) are a visible design choice, so involve the user before
@@ -231,7 +251,8 @@ can run the tools.
 - Check about text dimensions.
 - Check panel text layout, row lengths, and operator-position alignment.
 - Render static IVG stickers with `IVG2PNG` when available.
-- Render the firmware through the installed Permut8 with `RenderPermut8` when it is available.
+- Render the firmware, and every program you wrote for the bank, with `RenderPermut8` when it is
+  available.
 - State clearly whether a final load test in Permut8 was or was not run.
 
 See [packaging.md](packaging.md) and [validation.md](validation.md).
@@ -241,9 +262,10 @@ See [packaging.md](packaging.md) and [validation.md](validation.md).
 For normal requests, structure the answer like this:
 
 1. A one-line summary of what changed or was created.
-2. The important file paths or generated bank path.
+2. The important file paths or generated bank path, and any rendered WAV files.
 3. The validation that was run.
-4. Any remaining runtime test gap, especially if Permut8 itself was not used.
+4. Any remaining runtime test gap, especially if the firmware was not rendered through Permut8 or
+   the bank was not loaded in the plug-in.
 
 Keep explanations compact unless the user asks for a deep walkthrough.
 
