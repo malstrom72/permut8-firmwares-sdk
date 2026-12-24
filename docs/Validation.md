@@ -197,11 +197,27 @@ firmware whose audio you altered, so an unexpected one is a bug you just caught.
 The harness drives the standard firmware API only. A firmware without `process()`, `operate1()` or
 `operate2()`, or a full patch that does not declare `signal`, is rejected rather than guessed at.
 
+## Render Through Permut8
+
+When a registered Permut8 is installed, `RenderPermut8` plays the firmware or bank through the real
+plug-in and writes a WAV file:
+
+```sh
+references/permut8-firmwares-sdk/tools/bin/RenderPermut8 \
+  --input <path-to-input.wav> --program A0 \
+  <path-to-bank.p8bank> <path-to-output.wav>
+```
+
+Exit code 4 means that Permut8 refused the firmware. Exit code 0 does not rule out a crash during the
+render. See [Rendering Firmwares](Rendering%20Firmwares.md) for the options, how to spot a crash, and
+what a render does not show.
+
 ## Load In Permut8
 
 Running the harness is not a substitute for this step. It exercises DSP behavior against a synthetic
 host; it says nothing about how Permut8 itself loads the bank, or about anything the harness stubs
-out. When plugin access is available, load the generated `.p8bank` in Permut8 and verify:
+out. A render covers loading and sound, but not the panel, graphics or saved projects. When plugin
+access is available, load the generated `.p8bank` in Permut8 and verify:
 
 - the bank loads without restoring the default firmware;
 - the expected firmware name appears;

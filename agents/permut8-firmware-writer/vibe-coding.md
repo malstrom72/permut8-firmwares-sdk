@@ -90,8 +90,17 @@ Create a Permut8 mod patch. Inspect the closest SDK example first, compile it to
 generate a bank, and run all available structural validation before finishing.
 ```
 
+```text
+Render the firmware through my installed Permut8 with drums.wav as input, once for each operator
+mode, and give me the WAV files. Tell me if any of them is silent, too loud or looks like a crash.
+```
+
 ## Validation
 
 For local validation, follow [docs/Validation.md](../../docs/Validation.md). A structural
 pass means the source compiles, assets package, and static graphics render where applicable.
 It does not prove the firmware was tested inside Permut8.
+
+With a registered Permut8 installed on your Mac or Windows computer, the assistant can also render
+the firmware to a WAV file for you to listen to. See
+[Rendering Firmwares](../../docs/Rendering%20Firmwares.md).
