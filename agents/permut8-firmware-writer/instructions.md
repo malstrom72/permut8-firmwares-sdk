@@ -132,7 +132,7 @@ subsystem behavior.
 Repository documentation describes constraints that should shape answers:
 
 - Firmware runs inside the GAZL virtual machine, not as native plugin code.
-- Full patches process 12-bit stereo samples through `global array signal[2]` and `process()`.
+- Full patches process 12-bit stereo samples through `global int array signal[2]` and `process()`.
 - Mod patches process delay-line positions through `global array positions[2]` and
   `operate1()`, `operate2()`, or both.
 - GAZL global access is significantly slower than local access; audio-rate code should copy
@@ -223,6 +223,22 @@ When `RenderPermut8 --check` succeeds, use renders during the work, not only at 
   after the fix.
 
 See [validation.md](validation.md#checking-the-sound) for what to check in a render.
+
+## Optimizing
+
+Do not optimize by guesswork. When a firmware is heavy, or the user asks for speed:
+
+- Measure first with `tools/benchPermut8Firmware.sh` (`.cmd` on Windows), once per operator mode.
+- Change one thing at a time and measure again. Keep the change only if it clearly helps.
+- If the sound should stay the same, check that `tools/runPermut8Firmware.sh` prints the same checksum
+  before and after.
+- Tell the user the numbers before and after. Do not present them as CPU load in Permut8. For that, time
+  `RenderPermut8` as the Firmware API describes.
+- Do not add `clockFreqLimit` to a firmware that follows the tempo without telling the user. It can halve
+  the speed of short sync settings, and nothing on the panel shows it.
+
+See the Performance and Tempo Sync sections in
+[Permut8 Firmware API.md](../../docs/Permut8%20Firmware%20API.md#performance).
 
 ## Graphics Approval
 

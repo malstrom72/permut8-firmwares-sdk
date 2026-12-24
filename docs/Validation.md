@@ -37,7 +37,8 @@ import "permut8natives.impala"
 ```
 
 Copy [`impala/permut8natives.impala`](../impala/permut8natives.impala) next to your firmware
-source, or import it by relative path. A wrong argument type or count then fails the compile:
+source, or import it by relative path. Declare arrays that you pass to `read()` and `write()` as `int`
+arrays, such as `global int array signal[2]`. A wrong argument type or count then fails the compile:
 
 ```text
 mysynth.impala:42:19: error[E406]: Argument type mismatch for argument 1 when calling write (pointer vs expected int)
@@ -116,13 +117,7 @@ scroll.
 
 ## Render Static IVG Stickers
 
-Build the local IVG renderer:
-
-```sh
-references/permut8-firmwares-sdk/tools/update-firmware-toolchain.sh
-```
-
-Render a sticker against Permut8's tape-like background:
+The SDK includes the IVG renderer for macOS and Windows. Render a sticker against Permut8's tape-like background:
 
 ```sh
 references/permut8-firmwares-sdk/tools/bin/IVG2PNG \
@@ -163,11 +158,11 @@ Compiling proves a firmware is well-formed; it does not prove it runs. The SDK c
 `.gazl` outside the plugin:
 
 ```sh
-bash tools/runPermut8Firmware.sh examples/Firmwares/ringmod_code.gazl
+bash references/permut8-firmwares-sdk/tools/runPermut8Firmware.sh <path-to-compiled.gazl>
 ```
 
 ```bat
-tools\runPermut8Firmware.cmd examples\Firmwares\ringmod_code.gazl
+references\permut8-firmwares-sdk\tools\runPermut8Firmware.cmd <path-to-compiled.gazl>
 ```
 
 `tools/permut8Host.nuxjs.js` wraps the **unmodified** firmware in a pure-GAZL host - a delay line, a
@@ -184,7 +179,10 @@ correct. That makes it the right tool for exactly one question - *did this chang
 is the question you have after a refactor, a toolchain bump, a GAZL re-mirror, or a port to newer
 Impala idioms. It is the wrong tool for "does this sound good".
 
-To check every example at once against committed expectations:
+To compare the speed of two versions, see
+[Measure an optimization](Permut8%20Firmware%20API.md#measure-an-optimization).
+
+To check every example at once against committed expectations, from the SDK folder:
 
 ```sh
 bash tools/checkPermut8Firmwares.sh

@@ -41,6 +41,8 @@ Use these repository files as the grounding map for Permut8 firmware work.
   mode-per-row panel text and waveshaping reference.
 - [examples/Firmwares/beatrick_code.impala](../../examples/Firmwares/beatrick_code.impala):
   plain descriptive panel text, step-oriented behavior, and about text reference.
+- [examples/Firmwares/trancelvania_code.impala](../../examples/Firmwares/trancelvania_code.impala):
+  tempo-synced step gate with attack and release.
 - [examples/Firmwares](../../examples/Firmwares): source and compiled GAZL examples,
   plus optional logo and about assets where available.
 - [examples/banks](../../examples/banks): reference `.p8bank` files for program field
@@ -59,6 +61,10 @@ Use these repository files as the grounding map for Permut8 firmware work.
   text compactor.
 - `tools/bin/RenderPermut8` (`RenderPermut8.exe` on Windows): plays a `.gazl` or `.p8bank` through the
   installed Permut8 and writes a WAV file. `--help` lists the options and knob names.
+- [tools/runPermut8Firmware.sh](../../tools/runPermut8Firmware.sh) (`.cmd` on Windows): runs a compiled
+  firmware without Permut8 and prints a checksum of its output.
+- [tools/benchPermut8Firmware.sh](../../tools/benchPermut8Firmware.sh) (`.cmd` on Windows): times a
+  compiled firmware, to compare two versions.
 - [impala/permut8natives.impala](../../impala/permut8natives.impala): the Permut8 host natives
   as Impala prototypes. Copy it next to a firmware source and `import "permut8natives.impala"`
   to have the compiler check native call sites. Replaces the retired `gazl-validate` pass and

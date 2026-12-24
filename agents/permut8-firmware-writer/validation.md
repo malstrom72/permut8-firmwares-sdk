@@ -11,7 +11,12 @@ Expected agent practice:
   that check, copy `impala/permut8natives.impala` next to the firmware source and
   `import "permut8natives.impala"`; a bad argument type or count is then a compile error
   (`E406`). Do not combine an imported prototype with a name-only `extern native` for the
-  same name — the top-level namespace is flat, so that is a duplicate declaration.
+  same name — the top-level namespace is flat, so that is a duplicate declaration. Declare
+  `global int array signal[2]` and `int array` buffers, or calls to `read()` and `write()` fail with
+  `E202`.
+- Run the compiled firmware with `references/permut8-firmwares-sdk/tools/runPermut8Firmware.sh`
+  (`.cmd` on Windows). It needs no Permut8, catches crashes and endless loops, and prints a checksum
+  that shows whether a change altered the output.
 - Generate or regenerate the `.p8bank` with `tools/createP8Bank.nuxjs.js`.
 - For user-facing banks, check that program slots are intentional and preferably include
   named example programs that exercise the firmware's important behaviors.
