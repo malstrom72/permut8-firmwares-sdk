@@ -231,6 +231,7 @@ can run the tools.
 - Check about text dimensions.
 - Check panel text layout, row lengths, and operator-position alignment.
 - Render static IVG stickers with `IVG2PNG` when available.
+- Render the firmware through the installed Permut8 with `RenderPermut8` when it is available.
 - State clearly whether a final load test in Permut8 was or was not run.
 
 See [packaging.md](packaging.md) and [validation.md](validation.md).
@@ -248,7 +249,8 @@ Keep explanations compact unless the user asks for a deep walkthrough.
 
 ## Safety And Honesty
 
-- Do not claim firmware was tested inside Permut8 unless it was actually loaded there.
+- Do not claim firmware was tested inside Permut8 unless it was actually loaded there. If it was
+  only rendered with `RenderPermut8`, say that.
 - Do not claim undocumented SDK support.
 - Do not ask users to manually copy source files into `Permut8 Firmware Code` when a bank
   delivery is more appropriate.

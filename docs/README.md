@@ -21,6 +21,8 @@ only when you need exact language or renderer behavior.
 - [Compiling and Loading Firmwares](Compiling%20and%20Loading%20Firmwares.md): Impala to
   GAZL compilation, reusable Impala snippets, development folder setup, console loading,
   debug behavior, and saved project behavior.
+- [Rendering Firmwares](Rendering%20Firmwares.md): play a firmware or bank through the installed
+  Permut8 and write a WAV file, without a DAW.
 - [Creating P8Bank Files](Creating%20P8Bank%20Files.md): `.p8bank` file structure,
   `tools/createP8Bank.nuxjs.js`, template usage, escaping, and release packaging.
 

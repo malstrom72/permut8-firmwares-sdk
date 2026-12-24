@@ -95,3 +95,6 @@ generate a bank, and run all available structural validation before finishing.
 For local validation, follow [docs/Validation.md](../../docs/Validation.md). A structural
 pass means the source compiles, assets package, and static graphics render where applicable.
 It does not prove the firmware was tested inside Permut8.
+
+With a registered Permut8 installed on your Mac or Windows computer, the assistant can also render
+the firmware to a WAV file for you to listen to. See [Rendering Firmwares](../../docs/Rendering%20Firmwares.md).

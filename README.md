@@ -47,6 +47,7 @@ Additional tools are needed only for maintaining or rebuilding the SDK itself:
     - [Compiling and Loading Firmwares](docs/Compiling%20and%20Loading%20Firmwares.md)
     - [Creating P8Bank Files](docs/Creating%20P8Bank%20Files.md)
     - [Firmware Assets Guide](docs/Firmware%20Assets%20Guide.md)
+    - [Rendering Firmwares](docs/Rendering%20Firmwares.md)
     - [Validation](docs/Validation.md)
     - [Permut8 User Guide](docs/Permut8%20User%20Guide.md)
 
@@ -68,6 +69,9 @@ Additional tools are needed only for maintaining or rebuilding the SDK itself:
     - `permut8Host.nuxjs.js`, `runPermut8Firmware.{sh,cmd}`: run a compiled firmware outside the
       plugin and print a deterministic checksum of its audio output. See
       [Validation](docs/Validation.md#run-the-firmware).
+    - `bin/RenderPermut8`, `bin/RenderPermut8.exe`: play a firmware or bank through the installed
+      Permut8 and write a WAV file. Needs a registered Permut8 on macOS or Windows. See
+      [Rendering Firmwares](docs/Rendering%20Firmwares.md).
     - `checkPermut8Firmwares.{sh,cmd}` and `permut8FirmwareChecksums.txt`: check every example
       firmware against its committed checksum, so a refactor or toolchain bump that changes
       behavior is caught immediately.
@@ -174,9 +178,10 @@ shipping a firmware:
 2. Run the compiled firmware under the host harness to prove it executes and to detect any change
    in its audio output.
 3. Package a `.p8bank`.
-4. Check about text line count and width.
-5. Render static IVG sticker graphics with `IVG2PNG` where possible.
-6. Load the generated bank in Permut8 when plugin access is available.
+4. Render it to a WAV file with `RenderPermut8` when a registered Permut8 is installed.
+5. Check about text line count and width.
+6. Render static IVG sticker graphics with `IVG2PNG` where possible.
+7. Load the generated bank in Permut8 when plugin access is available.
 
 ## Development Folder
 

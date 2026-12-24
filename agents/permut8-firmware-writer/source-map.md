@@ -17,6 +17,8 @@ Use these repository files as the grounding map for Permut8 firmware work.
   structure, `tools/createP8Bank.nuxjs.js`, template usage, escaping, and release packaging.
 - [docs/Firmware Assets Guide.md](../../docs/Firmware%20Assets%20Guide.md): tape text,
   IVG sticker graphics, CustomBBL special characters, and about text.
+- [docs/Rendering Firmwares.md](../../docs/Rendering%20Firmwares.md): playing a firmware or bank
+  through the installed Permut8 with `tools/bin/RenderPermut8`, and how to spot a crash.
 - [docs/Validation.md](../../docs/Validation.md): practical compile, package, asset, and
   load checks.
 
