@@ -13,6 +13,19 @@ Permut8 saves the actual firmware code with the DAW project state. Reopening an 
 restores the embedded firmware code that was loaded into that Permut8 instance, not merely a
 reference to an external `.gazl`, `.impala`, or `.p8bank` file.
 
+## Getting the SDK
+
+Clone the repository with git:
+
+```sh
+git clone https://github.com/malstrom72/permut8-firmwares-sdk.git
+```
+
+On a Mac, use `git clone` rather than **Download ZIP** on GitHub. macOS marks everything
+that a browser downloads, and it can refuse to run marked programs that aren't notarized by
+Apple. In `tools/bin`, that applies to `NuXJS`, `GAZLCmd` and `IVG2PNG`. Files fetched with
+git don't get the mark.
+
 ## Prerequisites
 
 **No Installation Required** for everyday firmware authoring. NuXJS — the JavaScript
