@@ -21,10 +21,7 @@ Clone the repository with git:
 git clone https://github.com/malstrom72/permut8-firmwares-sdk.git
 ```
 
-On a Mac, use `git clone` rather than **Download ZIP** on GitHub. macOS marks everything
-that a browser downloads, and it can refuse to run marked programs that aren't notarized by
-Apple. In `tools/bin`, that applies to `NuXJS`, `GAZLCmd` and `IVG2PNG`. Files fetched with
-git don't get the mark.
+You can also use **Download ZIP** on GitHub.
 
 ## Prerequisites
 
