@@ -17,6 +17,9 @@ Use these repository files as the grounding map for Permut8 firmware work.
   structure, `tools/createP8Bank.nuxjs.js`, template usage, escaping, and release packaging.
 - [docs/Firmware Assets Guide.md](../../docs/Firmware%20Assets%20Guide.md): tape text,
   IVG sticker graphics, CustomBBL special characters, and about text.
+- [docs/Firmware Design Conventions.md](../../docs/Firmware%20Design%20Conventions.md): the loop
+  workflow users expect, the read-back pattern that preserves it, panel habits, and known exceptions.
+  Read it before proposing panel mappings.
 - [docs/Rendering Firmwares.md](../../docs/Rendering%20Firmwares.md): playing a firmware or bank
   through the installed Permut8 with `tools/bin/RenderPermut8`, and how to spot a crash.
 - [docs/Validation.md](../../docs/Validation.md): practical compile, package, asset, and
@@ -31,6 +34,10 @@ Use these repository files as the grounding map for Permut8 firmware work.
 
 ## Firmware Examples
 
+- [docs/Firmware Catalogue.md](../../docs/Firmware%20Catalogue.md): all 13 bundled firmwares, with a
+  table of examples by task and one technical note each, including the six without public source.
+- [docs/firmwares/renderTests.md](../../docs/firmwares/renderTests.md): the renders behind those notes,
+  to repeat on your own firmware.
 - [examples/Firmwares/ringmod_code.impala](../../examples/Firmwares/ringmod_code.impala):
   compact full-patch reference.
 - [examples/Firmwares/linSubMod_code.impala](../../examples/Firmwares/linSubMod_code.impala):

@@ -424,7 +424,7 @@ Optional. Called when the user flips the RESET switch, when the host requests a 
 
 ### `update()`
 
-Optional. Called by the host when parameters selected by `updateMask` change — typically no more frequently than every 136–137 samples. Also called once initially by the host before the first `reset()`. Use it to precompute values derived from operators, operands, switch states, and clock frequency.
+Optional. Called by the host when parameters selected by `updateMask` change — typically no more frequently than every 136–137 samples. Also called once initially by the host before the first `reset()`, unless there is an `updateMask` and all the parameters in it are zero. See [`updateMask` And The First `update()`](Firmware%20Design%20Conventions.md#updatemask-and-the-first-update). Use it to precompute values derived from operators, operands, switch states, and clock frequency.
 
 ### `process()`
 

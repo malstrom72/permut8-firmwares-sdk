@@ -25,6 +25,10 @@ DSP; resolve the choices that actually shape the sound with the user before writ
   character and any reference sounds, which front-panel controls map to what, the intended
   relationship to `CLOCK FREQ` and sync, mono versus stereo behavior, and how lo-fi or clean
   it should be.
+- Before you propose panel mappings, read
+  [Firmware Design Conventions](../../docs/Firmware%20Design%20Conventions.md) and the note on the closest
+  firmware in the [Firmware Catalogue](../../docs/Firmware%20Catalogue.md#find-an-example-by-task). Users
+  expect to record, protect, and reverse a loop in every effect.
 - Offer a brief default direction the user can accept as-is, for example "I can start with a
   full patch that does X, riding the clock for Y; want to adjust anything?", so a decisive
   user can green-light it in one word.
