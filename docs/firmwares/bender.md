@@ -66,8 +66,8 @@ explains the whole panel.
 ## Watch Out
 
 With sync off, Bender counts its own position from 0 and never looks at `global clock`. The user guide says that `RESET`
-starts a protected loop from the beginning, and here it does not. If you keep a local clock for speed, reload it from
-`global clock` regularly, also with sync off, or define `reset()`.
+starts a protected loop from the beginning, and here it does not, which is a bug. If you keep a local clock for speed,
+reload it from `global clock` regularly, also with sync off, or define `reset()`.
 
 ## Evidence
 

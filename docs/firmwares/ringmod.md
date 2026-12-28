@@ -53,9 +53,10 @@ every pass over the same bar, and a phase that never jumps when free.
 
 ## Watch Out
 
-The synced phase is worked out once per batch of 77 frames and then moved **forward** inside the batch. In REV the clock goes the
-other way, so the phase jumps at every batch. With a sine through a rate of `80`, the largest step between samples was
-over 200 times bigger in synced REV than forward, or than in free REV `[render T6]`. If you copy this pattern, move the
+RingMod clicks in `REV` with sync on, which is a bug. The synced phase is worked out once per batch of 77 frames and
+then moved **forward** inside the batch. In REV the clock goes the other way, so the phase jumps at
+every batch. With a sine through a rate of `80`, the largest step between samples was over 200 times bigger
+in synced REV than forward, or than in free REV `[render T6]`. If you copy this pattern, move the
 phase in the direction of the clock.
 
 ## Evidence

@@ -64,9 +64,9 @@ an identical file twice `[render T6]`.
 
 ## Watch Out
 
-`REV` means something else here than in most firmwares: another order of the effects, not backward audio. To hear
-backward audio, enable the reverse effect. If you give a familiar switch another meaning, say so in the about text.
-FooBar's does not.
+A protected loop should play backward in `REV`. Here it does not, which is a bug. Only the order of the effects is reversed.
+The firmware mirrors the clock and then uses the mirrored value for the memory too. To hear backward audio, enable the
+reverse effect. In your own firmware, read and write at the real `clock`.
 
 ## Evidence
 

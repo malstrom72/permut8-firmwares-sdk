@@ -88,7 +88,7 @@ go quiet, since they would otherwise play by themselves. Effects normally carry 
 ### `RESET`
 
 The host empties the memory unless it is protected, and with sync off it puts `clock` back to 0. So a protected loop starts
-again by itself, **if you use the host's `clock`**. Bender counts its own and does not restart (`T4`). Use `reset()` for
+again by itself, **if you use the host's `clock`**. Bender counts its own and does not restart, which is a bug (`T4`). Use `reset()` for
 filters, envelopes and phases, and do not clear tables in it.
 
 ### `WRITE PROTECT`
@@ -138,13 +138,21 @@ These are choices by the author, not patterns to copy without thinking:
 | Firmware | What is different | Why it makes sense there |
 |---|---|---|
 | [Mozaik](firmwares/mozaik.md) | `WRITE PROTECT` holds one tiny block, not the cycle | The effect is a freeze |
-| [FooBar](firmwares/fooBar.md) | `REV` turns the order of effects around | It has a reverse effect of its own |
-| [Flakes](firmwares/flakes.md) | `REV` turns the note order around | Notes need forward samples |
 | [Specular](firmwares/specular.md), [Vortex](firmwares/vortex.md) | The loop is the finished sound | The memory is the output buffer, or there is no input to process |
 | [JS80RMX](firmwares/js80rmx.md) | The track plays on over a protected loop | You remix one over the other |
 | [BitBox](firmwares/bitbox.md), [Reciter](firmwares/reciter.md) | No loop at all | Generators |
 
 The reasons are our reading of the result. Only the behavior is tested.
+
+## Known Bugs, Not Conventions
+
+The bundled firmwares get these wrong. Do not copy them:
+
+| Firmware | Bug | Cause, and what to do instead |
+|---|---|---|
+| [FooBar](firmwares/fooBar.md), [Flakes](firmwares/flakes.md) | A protected loop keeps playing forward in `REV`. Only the steps or notes run backward | They mirror `clock` in `REV`, and use the mirrored value to read and write. Use the real `clock` for the memory |
+| [RingMod](firmwares/ringmod.md) | Clicks in `REV` with sync on | The phase is set from `clock`, but moves forward inside the batch while `clock` goes down. Move it with the clock |
+| [Bender](firmwares/bender.md) | `RESET` does not restart a protected loop | With sync off it never reads `global clock`. Reload the local clock with sync off too |
 
 ## Before You Propose A Panel
 

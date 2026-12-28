@@ -80,8 +80,8 @@ A protected loop then becomes an instrument.
 
 ## Watch Out
 
-- `REV` reverses the sequence, not the sound. The mirrored clock is a deliberate choice that keeps samples usable. Do the
-  same only if backward audio makes no sense in your firmware.
+- `REV` reverses the sequence, not the sound, also on a protected loop. This is a bug, not a pattern to copy. The firmware
+  uses the mirrored clock for the memory too. In your own firmware, read and write at the real `clock`.
 - `COMB` is the exception to "protected sound can still be changed". Its resonance lives in the delay memory, which the host
   does not let it write to while protected.
 - One note at a time.

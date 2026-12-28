@@ -45,6 +45,9 @@ Tested by render with simple settings, see `T2`, `T3` and `T4` in [Render Tests]
 | Trancelvania | Input | Yes | Yes | Backward | Yes | 176400 |
 | Vortex | **Output** | Yes | **No** | Backward | Yes | 132300 |
 
+Bender's `RESET`, and `REV` in FooBar and Flakes, are [known bugs](Firmware%20Design%20Conventions.md#known-bugs-not-conventions),
+as are the clicks from RingMod in synced `REV`.
+
 While recording, `REV` leaves zero-delay sound as it is. Specular and Vortex are the exceptions: they come one cycle late. The clock
 limit makes [short synced cycles longer](Permut8%20Firmware%20API.md#clock-limits-and-sync).
 
