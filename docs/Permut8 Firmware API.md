@@ -66,13 +66,13 @@ Important consequences for firmware authors:
 
 ## Required Format Constant
 
-Every current Permut8 1.1 firmware should define:
+Every firmware must define its patch format:
 
 ```impala
 const int PRAWN_FIRMWARE_PATCH_FORMAT = 2
 ```
 
-Older sources may contain format `1`. New firmware should use format `2` unless an old compatibility target explicitly requires otherwise.
+Use format `3` if the firmware uses `hostPosition`, which needs Permut8 1.2. Otherwise use format `2`. Older sources may contain format `1`.
 
 ## Panel Text
 
@@ -259,7 +259,7 @@ The 16-bit clock cycle matches the 65536-frame delay line exactly, so `clock - d
 
 ### `global int hostPosition`
 
-Host song position in PPQ notation, scaled by the chosen time division. It is `0` when sync is off and `-1` when the host is not currently playing. `HOST_POSITION_PPQ` gives the PPQ base.
+Host song position in PPQ notation, scaled by the chosen time division. It is `0` when sync is off and `-1` when the host is not currently playing. `HOST_POSITION_PPQ` gives the PPQ base. `hostPosition` needs Permut8 1.2 and [patch format `3`](#required-format-constant).
 
 ### `global array displayLEDs[4]`
 
