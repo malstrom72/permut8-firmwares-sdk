@@ -13,6 +13,10 @@ only when you need exact language or renderer behavior.
   special characters, about text, and asset layout advice.
 - [Operand Scaling Conventions](Operand%20Scaling%20Conventions.md): common mappings from
   raw operand bytes to delays, rates, and precise 16-bit values.
+- [Firmware Design Conventions](Firmware%20Design%20Conventions.md): what users expect from
+  `WRITE PROTECT`, `REV`, `RESET`, `SYNC` and `MIX`, how to keep it working, and when to break it.
+- [Firmware Catalogue](Firmware%20Catalogue.md): what the 13 bundled firmwares do, how each one
+  reacts to the switches, and which one to study for a given task.
 - [Validation](Validation.md): compile, package, asset, and loading checks before a
   firmware is returned or shipped.
 

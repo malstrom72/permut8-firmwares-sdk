@@ -2,6 +2,11 @@
 
 Use examples as implementation references, not as generic templates.
 
+To find the closest one, use the table by task in the
+[Firmware Catalogue](../../docs/Firmware%20Catalogue.md#find-an-example-by-task) and read that firmware's
+note. It says how the example reacts to `WRITE PROTECT`, `REV`, `RESET` and `SYNC`, and what not to copy.
+The shared rules are in [Firmware Design Conventions](../../docs/Firmware%20Design%20Conventions.md).
+
 - Start from [ringmod_code.impala](../../examples/Firmwares/ringmod_code.impala) for compact
   full-patch DSP that processes `global signal[2]`, uses `yield()`, reads/writes delay
   memory, and has simple panel text.
