@@ -40,9 +40,14 @@ COMMON="--set SyncMode=Standard --set ClockFreq=1/1 --set Mix=100 --set Feedback
 
 ## T1: Does The Public Source Match The Bank?
 
-Each of the seven public sources was compiled with the Impala 2 compiler in this SDK and put into a copy
-of its bank. Programs `A0` to `A9` were rendered for 6 seconds from both banks. All 70 pairs of WAV files were
-identical, byte for byte.
+Each of the nine public sources was compiled with the Impala 2 compiler in this SDK and put into a copy
+of its bank. Both banks were then rendered:
+
+- The seven in `examples/Firmwares`: programs `A0` to `A9`, 6 seconds each.
+- Flakes and Mozaik: all 30 programs, 6 seconds each, and again for 10 seconds with `WRITE PROTECT` on at 3.95 s and
+  `REV` at 7 s.
+
+All 190 pairs of WAV files were identical, byte for byte.
 
 ## T2: Protected Loop
 

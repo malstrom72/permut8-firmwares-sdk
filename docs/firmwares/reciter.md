@@ -2,7 +2,7 @@
 
 A talking computer. It speaks a line of text with the 1982 S.A.M. speech synthesizer. V1.1, 2012 to 2014.
 
-**Source:** not public. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are
+**Source:** not in this SDK. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are
 names in the `Code` block. The about text says that the speech code was ported from a C source by Sebastian Macke. Evidence
 tags are explained in the [catalogue](../Firmware%20Catalogue.md#how-to-read-the-evidence).
 
