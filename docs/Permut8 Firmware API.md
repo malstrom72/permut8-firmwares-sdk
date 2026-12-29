@@ -475,7 +475,7 @@ Use Impala's `copy` statement to transfer an entire global array into a local ar
 function update()
 locals array params[PARAM_COUNT]
 {
-    copy (PARAM_COUNT from global params to params)
+    copy (PARAM_COUNT from global params to params);
     // Work with local params — fast.
     global delayL = (int) global EIGHT_BIT_EXP_TABLE[(int) params[OPERAND_1_HIGH_PARAM_INDEX]];
 }
@@ -485,7 +485,7 @@ For scalar globals read inside a hot loop, copy them to locals before the loop:
 
 ```impala
 function process()
-locals int rate, int delayL
+locals int i, int rate, int delayL
 {
     loop {
         rate = global rate;
@@ -531,7 +531,7 @@ global int delayL      // precomputed from operand
 function update()
 locals array params[PARAM_COUNT]
 {
-    copy (PARAM_COUNT from global params to params)
+    copy (PARAM_COUNT from global params to params);
     global rate   = (int) global EXP_TABLE[(int) params[OPERAND_2_HIGH_PARAM_INDEX]];
     global delayL = (int) global EXP_TABLE[(int) params[OPERAND_1_HIGH_PARAM_INDEX]];
 }

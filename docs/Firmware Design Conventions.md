@@ -28,14 +28,14 @@ For an effect that works on its input:
 global int array signal[2]
 
 function process()
-locals array inputSignal[2]
+locals int array inputSignal[2]
 {
 	loop {
 		write(global clock, 1, global signal);
 		read(global clock, 1, inputSignal);
 		// Process inputSignal, not signal.
-		global signal[0] = (int) inputSignal[0];
-		global signal[1] = (int) inputSignal[1];
+		global signal[0] = inputSignal[0];
+		global signal[1] = inputSignal[1];
 		yield();
 	}
 }
