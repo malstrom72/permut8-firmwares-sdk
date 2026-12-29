@@ -3,7 +3,7 @@
 A generative noise machine: eight voices with random sounds and rhythms, and a reverb. It is based on the hidden screen in
 Microtonic's about box. V1.0, 2020.
 
-**Source:** not public. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are
+**Source:** not in this SDK. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are
 names in the `Code` block. Evidence tags are explained in the
 [catalogue](../Firmware%20Catalogue.md#how-to-read-the-evidence).
 

@@ -3,7 +3,7 @@
 A spectral resynthesizer. It picks the strongest frequencies of the input, holds and slowly fades them, scatters
 their phases and adds overtones. The result ranges from reverb-like smear to organ and glass tones. V1.0, 2016.
 
-**Source:** not public. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are names
+**Source:** not in this SDK. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are names
 in the `Code` block. Evidence tags are explained in the
 [catalogue](../Firmware%20Catalogue.md#how-to-read-the-evidence).
 

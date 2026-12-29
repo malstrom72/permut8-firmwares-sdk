@@ -2,8 +2,8 @@
 
 A lo-fi buffer freeze and pitch shifter. It finds one waveform cycle in the input and repeats it until the next block. V1.0, 2014.
 
-**Source:** not public. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are
-names in the `Code` block. Evidence tags are explained in the
+**Source:** public, [mozaik_code.impala](../../GAZL/tests/impala/sources/mozaik_code.impala), in the Impala compiler's tests. It
+renders the same as the bank (`T1`). Evidence tags are explained in the
 [catalogue](../Firmware%20Catalogue.md#how-to-read-the-evidence).
 
 ## Try This
@@ -68,7 +68,7 @@ How exactly the detector chooses between several possible cycles. The table give
 
 ## Evidence
 
-About, panel rows, programs and the `Code` block (`process`, `init`, `blockLens`, `minCycles`, `readRates`,
-`clockFreqLimit`) in [the bank](<../../examples/banks/Mozaik Firmware.p8bank>). Tests in [Render Tests](renderTests.md). `T6` here:
+`process`, `init`, `blockLens`, `minCycles`, `readRates` and `clockFreqLimit` in the source. About, panel rows and
+programs in [the bank](<../../examples/banks/Mozaik Firmware.p8bank>). Tests in [Render Tests](renderTests.md). `T6` here:
 operand 1 `00 00`, operand 2 `40 80`, protected at 3.05 s and operand 2 low set to `FF` at 6 s. The held tone rose by about an octave.
 A 440 Hz sine came out at 220, 440 and 864 Hz with `PITCH` at `00`, `80` and `FF`.

@@ -3,8 +3,8 @@
 A monophonic synthesizer that makes its sound from the input. It is played by MIDI notes or by its own arpeggiator and
 random sequencer. V1.0, 2015.
 
-**Source:** not public. This note comes from the bank's About, panel text and embedded GAZL, and from renders. Symbols are
-names in the `Code` block. Evidence tags are explained in the
+**Source:** public, [flakes_code.impala](../../GAZL/tests/impala/sources/flakes_code.impala), in the Impala compiler's tests. It
+renders the same as the bank (`T1`). Evidence tags are explained in the
 [catalogue](../Firmware%20Catalogue.md#how-to-read-the-evidence).
 
 ## Try This
@@ -92,7 +92,7 @@ How the MIDI modes feel with fast playing, and the exact grain and comb tuning. 
 
 ## Evidence
 
-About, panel rows, programs and the `Code` block (`process`, `update`, `reset`, `EUCLIDEAN`, `NOTE_RATES`, `clockFreqLimit`) in
+`process`, `update`, `reset`, `EUCLIDEAN`, `NOTE_RATES` and `clockFreqLimit` in the source. About, panel rows and programs in
 [the bank](<../../examples/banks/Flakes Firmware.p8bank>). Tests in [Render Tests](renderTests.md). `T6` here: operator 1 at 0; operator
 2 at 0; `COMB` with one trigger, protected at 1.95 s, and protected from the start; `SQUARE` with triggers `E0`,
 forward and in REV; and `SQUARE` with one note at four clock frequencies.

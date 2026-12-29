@@ -11,10 +11,10 @@ code or the test behind that is. Use it to find an example to learn from. The ru
 | [Beatrick](firmwares/beatrick.md) | Beat slicer with step effects | 1.1, 2012 to 2014 | [Impala](../examples/Firmwares/beatrick_code.impala) |
 | [Bender](firmwares/bender.md) | Waveshaper you draw with switches | 1.0, 2014 | [Impala](../examples/Firmwares/bender_code.impala) |
 | [BitBox](firmwares/bitbox.md) | Drum machine that ducks the input | 1.1, 2014 to 2020 | [Impala](../examples/Firmwares/bitbox_code.impala) |
-| [Flakes](firmwares/flakes.md) | Synthesizer that plays the input | 1.0, 2015 | Bank only |
+| [Flakes](firmwares/flakes.md) | Synthesizer that plays the input | 1.0, 2015 | [Impala](../GAZL/tests/impala/sources/flakes_code.impala) |
 | [FooBar](firmwares/fooBar.md) | Effect sequencer | 1.0, 2015 to 2020 | [Impala](../examples/Firmwares/fooBar_code.impala) |
 | [JS80RMX](firmwares/js80rmx.md) | JS80TRX song player and remixer | 1.0, 2020 | Bank only |
-| [Mozaik](firmwares/mozaik.md) | Buffer freeze and pitch shifter | 1.0, 2014 | Bank only |
+| [Mozaik](firmwares/mozaik.md) | Buffer freeze and pitch shifter | 1.0, 2014 | [Impala](../GAZL/tests/impala/sources/mozaik_code.impala) |
 | [Pong](firmwares/pong.md) | Multi-tap delay | 1.0, 2014 | [Impala](../examples/Firmwares/pong_code.impala) |
 | [Reciter](firmwares/reciter.md) | Speech synthesizer | 1.1, 2012 to 2014 | Bank only |
 | [RingMod](firmwares/ringmod.md) | Stereo delay and ring modulator | 1.0, 2012 to 2014 | [Impala](../examples/Firmwares/ringmod_code.impala) |
@@ -22,8 +22,9 @@ code or the test behind that is. Use it to find an example to learn from. The ru
 | [Trancelvania](firmwares/trancelvania.md) | Trance gate and filter patterns | 1.0, 2015 | [Impala](../examples/Firmwares/trancelvania_code.impala) |
 | [Vortex](firmwares/vortex.md) | Generative noise machine | 1.0, 2020 | Bank only |
 
-Every bank has Code, Logo and About blocks. JS80RMX and Reciter also have a Config block. The seven public sources
-render exactly like their banks ([T1](firmwares/renderTests.md#t1-does-the-public-source-match-the-bank)).
+Every bank has Code, Logo and About blocks. JS80RMX and Reciter also have a Config block. The nine sources
+render exactly like their banks ([T1](firmwares/renderTests.md#t1-does-the-public-source-match-the-bank)). Seven are in
+`examples/Firmwares`. Flakes and Mozaik are in the Impala compiler's tests, `GAZL/tests/impala/sources`.
 
 ## What Happens When You Flip A Switch
 

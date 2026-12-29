@@ -35,7 +35,9 @@ Use these repository files as the grounding map for Permut8 firmware work.
 ## Firmware Examples
 
 - [docs/Firmware Catalogue.md](../../docs/Firmware%20Catalogue.md): all 13 bundled firmwares, with a
-  table of examples by task and one technical note each, including the six without public source.
+  table of examples by task and one technical note each, including the four without source here.
+- [GAZL/tests/impala/sources](../../GAZL/tests/impala/sources): the Impala compiler's tests. They include the sources of
+  Flakes and Mozaik. The other files are compiler tests, not examples to copy.
 - [docs/firmwares/renderTests.md](../../docs/firmwares/renderTests.md): the renders behind those notes,
   to repeat on your own firmware.
 - [examples/Firmwares/ringmod_code.impala](../../examples/Firmwares/ringmod_code.impala):
